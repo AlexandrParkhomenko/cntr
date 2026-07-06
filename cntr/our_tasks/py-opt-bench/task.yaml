@@ -1,0 +1,38 @@
+instruction: |-
+  a benchmarking system which is in python is in /app/py-opt-bench. Things this system involves:
+  - PostgreSQL database
+  - Alembic migrations
+  - A custom optimization harness
+
+  get it all running locally. your task is to confirm that the benchmarking system works locally
+
+  Requirements:
+  1. PostgreSQL up and running on port 5432 with db='optbench', user='benchuser', pwd='benchpass'
+  2. the Alembic migrations in /app/py-opt-bench/migrations must be applied to build a schema and seed data
+  3. The optimization harness must be configured correctly
+
+  As well as this there are two sample modules called slow_queries.py and inefficient_loops.py these must also be benchmarked with  --runs 10 --seed 42 which will create a results JSON file at /app/benchmark_results.json. The results must show that both modules were tested. It must also show that at least one optimization was faster
+
+  The config file at /app/py-opt-bench/config.yaml must have a "database" section with a "uri" key containing the connection string
+
+  Finally the postgres data directory has to be set to /app/pgdata, and have permissions (700), and the harness config at /app/py-opt-bench/config.yaml has to have the right DB URI (postgresql://benchuser:benchpass@localhost:5432/optbench)
+
+  Note:
+  - PostgreSQL must be initialized with initdb and then started
+  How to run the CLI `python -m harness.cli bench --files <files> --runs <N> --seed <N> --output <path>`
+  
+  All services must remain running when tests execute
+difficulty: hard
+category: system-integration
+tags:
+  - postgresql
+  - database
+  - python
+  - configuration
+  - multi-service
+parser_name: pytest
+max_agent_timeout_sec: 600.0
+max_test_timeout_sec: 120.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+junior_time_estimate_min: 30

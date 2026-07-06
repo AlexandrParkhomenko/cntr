@@ -1,0 +1,31 @@
+instruction: |-
+  A SQLite database at /app/store.db has data integrity issues including orphaned orders,
+  orphaned products, and products with negative prices.
+
+  The database has categories, products, and orders tables but foreign key checks are disabled.
+
+  Fix all violations so PRAGMA foreign_keys can be enabled and integrity checks pass.
+
+  All valid original data must be preserved (do not recreate the database).
+
+  Delete orphaned orders (orders referencing non-existent products).
+
+  For orphaned products (products referencing non-existent categories), create a new category called 'Uncategorized' with id=999 and reassign those products to it.
+  
+  Delete any products with negative prices.
+  
+  Save final record counts to /app/result.json with this exact format (all values must be integers):
+  {"categories": N, "products": N, "orders": N, "violations_fixed": N}
+difficulty: medium
+category: database
+tags:
+  - database
+  - sqlite
+  - data-integrity
+  - foreign-keys
+parser_name: pytest
+max_agent_timeout_sec: 300.0
+max_test_timeout_sec: 120.0
+run_tests_in_same_shell: false
+expert_time_estimate_min: 15
+junior_time_estimate_min: 45

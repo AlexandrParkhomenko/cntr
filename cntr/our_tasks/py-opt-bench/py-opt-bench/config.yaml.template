@@ -1,0 +1,14 @@
+# Configuration template for py-opt-bench
+database:
+  uri: "postgresql://benchuser:benchpass@localhost:5432/opt_benchmark"
+
+optimization:
+  enabled: true
+  passes:
+    - loop_to_join
+    - hoist_invariants
+    - list_to_set
+
+benchmark:
+  warmup_runs: 2
+  profile_enabled: true

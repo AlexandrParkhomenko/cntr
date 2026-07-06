@@ -1,0 +1,32 @@
+instruction: |-
+  There is a regression introduced into the calculator project in "/app/calculator-project".
+  The factorial function from calculator.py is broken. Previously it worked, but now returns the wrong results for numbers > 10.
+
+  You will need to:
+  1. Write an automated test script "/app/test_factorial.sh" that can be used by git bisect. It should test the factorial function from calculator.py and return exit code 0 if the function is working properly (good), and exit code 1 if it is broken (bad).
+
+  2. Run git bisect with your test script to find the exact commit which broke the function.
+
+  3. Create a file "/app/bad_commit.txt" which contains ONLY the short version (7 characters) of the bad commit hash.
+
+  4. Fix the bug and create a patch file "/app/fix.patch" which can be applied with "git apply".
+
+  5. Create a file "/app/bisect_log.txt" which contains the output of the "git bisect log" command.
+
+  Note: This repository has approximately 500 commits. The bug was introduced in the middle of the project history.
+  Factorial of 15 should be equal to 1307674368000 when working correctly.
+difficulty: hard
+category: version-control
+tags:
+  - git
+  - debugging
+  - automation
+  - regression-testing
+parser_name: pytest
+max_agent_timeout_sec: 1800.0
+max_test_timeout_sec: 180.0
+run_tests_in_same_shell: false
+disable_asciinema: false
+estimated_duration_sec: 300
+expert_time_estimate_min: 15
+junior_time_estimate_min: 45
